@@ -3,6 +3,7 @@ import { ConflictError } from '../../shared/domain/conflict-error'
 import { DomainError } from '../../shared/domain/domain-error'
 import { NotFoundError } from '../../shared/domain/not-found-error'
 import { NotificacaoError } from '../../shared/domain/notificacao-error'
+import { UnauthorizedError } from '../../shared/domain/unauthorized-error'
 import { DomainErrorFilter } from '../domain-error.filter'
 
 function createContext() {
@@ -64,6 +65,19 @@ describe('DomainErrorFilter', () => {
       statusCode: 502,
       error: 'Bad Gateway',
       message: 'E-mail não enviado.',
+    })
+  })
+
+  it('responde 401 com a mensagem para um erro de autenticação', () => {
+    const { response, context } = createContext()
+
+    new DomainErrorFilter().catch(new UnauthorizedError('E-mail/senha incorretos.'), context)
+
+    expect(response.status).toHaveBeenCalledWith(401)
+    expect(response.json).toHaveBeenCalledWith({
+      statusCode: 401,
+      error: 'Unauthorized',
+      message: 'E-mail/senha incorretos.',
     })
   })
 })

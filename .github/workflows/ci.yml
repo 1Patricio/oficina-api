@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build da aplicação
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx prisma contract emit
+      - run: npm run lint:ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  testes:
+    name: Testes automatizados
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx prisma contract emit
+      - run: npm run test:coverage
+        env:
+          # valor só para os testes, que sobem o AppModule sem o .env
+          JWT_SECRET: segredo-usado-somente-nos-testes-do-ci
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: coverage
+
+  imagem:
+    name: Build da imagem Docker
+    needs: [build, testes]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t oficina-api:${{ github.sha }} .

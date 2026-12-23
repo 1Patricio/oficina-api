@@ -60,7 +60,7 @@ A documentação DDD fica em `docs/ddd/`, exportada do [board do Miro](https://m
 
 - TypeScript e Node.js 24
 - NestJS 11
-- PostgreSQL 18 com Prisma 7
+- PostgreSQL 18 com Prisma 8
 - JWT (`@nestjs/jwt`) e bcrypt para a senha
 - Swagger/OpenAPI (`@nestjs/swagger`)
 - Nodemailer, com o Mailpit como servidor SMTP local
@@ -117,8 +117,8 @@ Suba só o banco e o Mailpit, aplique as migrações e rode a API com recarga au
 ```bash
 npm ci
 docker compose up -d postgres mailpit
-npx prisma migrate deploy
-npx prisma generate
+npx prisma contract emit
+npx prisma db migrate
 npm run start:dev
 ```
 

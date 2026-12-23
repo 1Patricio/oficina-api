@@ -1,38 +1,42 @@
-import { Prisma } from '../../generated/prisma/client'
+import { IsolationLevel } from '@prisma/orm-postgres/runtime'
 import { ConflictError } from '../../shared/domain/conflict-error'
 import type { PrismaService } from '../database/prisma.service'
 import { PrismaTransactionManager } from '../database/prisma-transaction-manager'
-import { TransactionContext } from '../database/transaction-context'
+import { type TransactionClient, TransactionContext } from '../database/transaction-context'
 
-const client = {} as Prisma.TransactionClient
+const client = {} as TransactionClient
 
-function createManager($transaction: unknown) {
-  return new PrismaTransactionManager({ $transaction } as unknown as PrismaService)
+function createManager(transaction: unknown) {
+  return new PrismaTransactionManager({ db: { transaction } } as unknown as PrismaService)
 }
 
 describe('PrismaTransactionManager', () => {
   it('executa o callback com o client da transação em isolamento serializável', async () => {
-    const $transaction = vi.fn((callback: (client: Prisma.TransactionClient) => Promise<unknown>) =>
+    const transaction = vi.fn((callback: (client: TransactionClient) => Promise<unknown>) =>
       callback(client),
     )
-    const manager = createManager($transaction)
+    const manager = createManager(transaction)
 
-    const clientNoCallback = await manager.runInTransaction(() =>
+    const clientAtivo = await manager.runInTransaction(() =>
       Promise.resolve(TransactionContext.getClient()),
     )
 
-    expect(clientNoCallback).toBe(client)
+    expect(clientAtivo).toBe(client)
     expect(TransactionContext.getClient()).toBeUndefined()
-    expect($transaction).toHaveBeenCalledWith(expect.any(Function), {
-      isolationLevel: 'Serializable',
+    expect(transaction).toHaveBeenCalledWith(expect.any(Function), {
+      isolationLevel: IsolationLevel.Serializable,
     })
   })
 
   it('converte conflito de escrita em ConflictError', async () => {
-    const conflito = new Prisma.PrismaClientKnownRequestError('Conflito', {
-      code: 'P2034',
-      clientVersion: '7.10.0',
-    })
+    const conflito = { sqlState: '40001' }
+    const manager = createManager(() => Promise.reject(conflito))
+
+    await expect(manager.runInTransaction(() => Promise.resolve())).rejects.toThrow(ConflictError)
+  })
+
+  it('converte conflito detectado no commit em ConflictError', async () => {
+    const conflito = new Error('Conflito', { cause: { sqlState: '40001' } })
     const manager = createManager(() => Promise.reject(conflito))
 
     await expect(manager.runInTransaction(() => Promise.resolve())).rejects.toThrow(ConflictError)

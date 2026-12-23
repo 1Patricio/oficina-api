@@ -1,22 +1,29 @@
 import type { ConfigService } from '@nestjs/config'
-import type { Prisma } from '../../generated/prisma/client'
 import { PrismaService } from '../database/prisma.service'
-import { TransactionContext } from '../database/transaction-context'
+import { type TransactionClient, TransactionContext } from '../database/transaction-context'
 
 const config = { getOrThrow: () => 'postgresql://oficina@localhost/oficina' }
 
 describe('PrismaService', () => {
   const prisma = new PrismaService(config as unknown as ConfigService)
 
-  it('devolve o client com os modelos fora de transação', () => {
-    expect(prisma.getClient().material).toBeDefined()
+  it('devolve os modelos fora de transação', () => {
+    expect(prisma.orm.Material).toBeDefined()
   })
 
-  it('devolve o client da transação ativa', async () => {
-    const client = {} as Prisma.TransactionClient
+  it('devolve os modelos da transação ativa', async () => {
+    const client = { orm: { public: {} } } as TransactionClient
+
+    const ormAtivo = await TransactionContext.run(client, () => Promise.resolve(prisma.orm))
+
+    expect(ormAtivo).toBe(client.orm.public)
+  })
+
+  it('reaproveita a transação ativa', async () => {
+    const client = {} as TransactionClient
 
     const clientAtivo = await TransactionContext.run(client, () =>
-      Promise.resolve(prisma.getClient()),
+      prisma.transaction((transactionClient) => Promise.resolve(transactionClient)),
     )
 
     expect(clientAtivo).toBe(client)

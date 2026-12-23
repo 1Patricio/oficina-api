@@ -10,13 +10,13 @@ import { ResponderOrcamentoPublicDTO } from './dtos/responder-orcamento-public.d
 @ApiTags('Ordens de serviço (público)')
 @Controller('/public/ordens-servico')
 export class OrdemServicoPublicController {
-  @Inject()
+  @Inject(ListOrdensServicoPublic)
   private readonly listOrdensServicoPublic: ListOrdensServicoPublic
 
-  @Inject()
+  @Inject(AprovarOrcamentoPublic)
   private readonly aprovarOrcamentoPublic: AprovarOrcamentoPublic
 
-  @Inject()
+  @Inject(RejeitarOrcamentoPublic)
   private readonly rejeitarOrcamentoPublic: RejeitarOrcamentoPublic
 
   @Get('/')

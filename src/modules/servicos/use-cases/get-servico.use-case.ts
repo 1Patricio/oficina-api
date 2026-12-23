@@ -16,7 +16,7 @@ type Response = {
 
 @Injectable()
 export class GetServico {
-  constructor(private servicoRepository: ServicoRepository) {}
+  constructor(private readonly servicoRepository: ServicoRepository) {}
 
   async execute({ servicoId }: Request): Promise<Response> {
     const servico = await this.servicoRepository.findById(servicoId)

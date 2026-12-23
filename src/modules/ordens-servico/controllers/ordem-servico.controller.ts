@@ -48,37 +48,37 @@ export class OrdemServicoController {
   @Inject(CreateOrdemServico)
   private readonly createOrdemServico: CreateOrdemServico
 
-  @Inject()
+  @Inject(ListOrdemServico)
   private readonly listOrdemServico: ListOrdemServico
 
-  @Inject()
+  @Inject(GetOrdemServico)
   private readonly getOrdemServico: GetOrdemServico
 
-  @Inject()
+  @Inject(GetTempoMedio)
   private readonly getTempoMedio: GetTempoMedio
 
-  @Inject()
+  @Inject(IncluirItens)
   private readonly incluirItens: IncluirItens
 
-  @Inject()
+  @Inject(IniciarDiagnostico)
   private readonly iniciarDiagnostico: IniciarDiagnostico
 
-  @Inject()
+  @Inject(EnviarOrcamento)
   private readonly enviarOrcamento: EnviarOrcamento
 
-  @Inject()
+  @Inject(ReenviarOrcamento)
   private readonly reenviarOrcamento: ReenviarOrcamento
 
-  @Inject()
+  @Inject(AprovarOrcamento)
   private readonly aprovarOrcamento: AprovarOrcamento
 
-  @Inject()
+  @Inject(RejeitarOrcamento)
   private readonly rejeitarOrcamento: RejeitarOrcamento
 
-  @Inject()
+  @Inject(FinalizarOrdemServico)
   private readonly finalizarOrdemServico: FinalizarOrdemServico
 
-  @Inject()
+  @Inject(EntregarOrdemServico)
   private readonly entregarOrdemServico: EntregarOrdemServico
 
   @Post('/')

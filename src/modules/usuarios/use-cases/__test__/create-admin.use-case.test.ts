@@ -1,6 +1,7 @@
 import bcryptjs from 'bcryptjs'
 import { InMemoryUsuarioRepository } from '../../__test__/double/in-memory-usuario.repository'
 import { Usuario } from '../../domain/usuario'
+import { BcryptSenhaHasher } from '../../infra/bcrypt-senha-hasher'
 import { CreateAdmin } from '../create-admin.use-case'
 
 const fakeAdmin = {
@@ -15,7 +16,7 @@ describe('CreateAdmin', () => {
 
   beforeEach(() => {
     repository = new InMemoryUsuarioRepository()
-    createAdmin = new CreateAdmin(repository)
+    createAdmin = new CreateAdmin(repository, new BcryptSenhaHasher())
   })
 
   it('salva o administrador com o e-mail normalizado e a senha em hash', async () => {

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
+import type { Scalars } from '@prisma/orm-postgres/components/runtime'
 import { PrismaService } from '../../../../core/database/prisma.service'
-import type { UsuarioModel } from '../../../../generated/prisma/models'
+import type { Models } from '../../../../generated/prisma/contract.d.js'
 import { UsuarioRepository } from '../../domain/repositories/usuario.repository'
 import { Usuario } from '../../domain/usuario'
 
@@ -15,19 +16,18 @@ export class PrismaUsuarioRepository implements UsuarioRepository {
       senha: usuario.senha,
     }
 
-    await this.prisma.usuario.upsert({
-      where: { id: usuario.id },
+    await this.prisma.orm.Usuario.upsert({
       create: { id: usuario.id, ...data },
       update: data,
     })
   }
 
   async findByEmail(email: string): Promise<Usuario | null> {
-    const usuario = await this.prisma.usuario.findUnique({ where: { email } })
+    const usuario = await this.prisma.orm.Usuario.where({ email }).first()
     return usuario ? toDomain(usuario) : null
   }
 }
 
-function toDomain(usuario: UsuarioModel): Usuario {
+function toDomain(usuario: Scalars<Models.public_Usuario>): Usuario {
   return Usuario.restore(usuario.id, usuario.nome, usuario.email, usuario.senha)
 }

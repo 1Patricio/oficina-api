@@ -25,7 +25,7 @@ services:
     build:
       context: .
       target: build
-    command: npx prisma migrate deploy
+    command: npx prisma db migrate
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-oficina}:${POSTGRES_PASSWORD:-oficina}@postgres:5432/${POSTGRES_DB:-oficina}
     depends_on:

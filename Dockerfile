@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npx prisma generate && npm run build
+RUN npx prisma contract emit && npm run build
 
 FROM node:24-alpine
 ENV NODE_ENV=production

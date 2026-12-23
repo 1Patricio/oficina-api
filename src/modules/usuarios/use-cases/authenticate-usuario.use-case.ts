@@ -1,7 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { JwtService } from '@nestjs/jwt'
-import bcryptjs from 'bcryptjs'
+import { Injectable } from '@nestjs/common'
+import { UnauthorizedError } from '../../../shared/domain/unauthorized-error'
 import { UsuarioRepository } from '../domain/repositories/usuario.repository'
+import { SenhaHasher } from '../domain/senha-hasher'
+import { TokenSigner } from '../domain/token-signer'
 import { Usuario } from '../domain/usuario'
 
 type Request = {
@@ -17,23 +18,24 @@ type Response = {
 export class AuthenticateUsuario {
   constructor(
     private readonly usuarioRepository: UsuarioRepository,
-    private readonly jwtService: JwtService,
+    private readonly senhaHasher: SenhaHasher,
+    private readonly tokenSigner: TokenSigner,
   ) {}
 
   async execute({ email, senha }: Request): Promise<Response> {
     const usuario = await this.usuarioRepository.findByEmail(Usuario.normalizeEmail(email))
 
     if (!usuario) {
-      throw new UnauthorizedException('E-mail/senha incorretos.')
+      throw new UnauthorizedError('E-mail/senha incorretos.')
     }
 
-    const passwordMatches = await bcryptjs.compare(senha, usuario.senha)
+    const passwordMatches = await this.senhaHasher.compare(senha, usuario.senha)
 
     if (!passwordMatches) {
-      throw new UnauthorizedException('E-mail/senha incorretos.')
+      throw new UnauthorizedError('E-mail/senha incorretos.')
     }
 
-    const token = await this.jwtService.signAsync({ sub: usuario.id })
+    const token = await this.tokenSigner.sign(usuario.id)
 
     return { token }
   }

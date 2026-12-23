@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
-import bcryptjs from 'bcryptjs'
 import { UsuarioRepository } from '../domain/repositories/usuario.repository'
+import { SenhaHasher } from '../domain/senha-hasher'
 import { Usuario } from '../domain/usuario'
 
 type Request = {
@@ -11,14 +11,17 @@ type Request = {
 
 @Injectable()
 export class CreateAdmin {
-  constructor(private readonly usuarioRepository: UsuarioRepository) {}
+  constructor(
+    private readonly usuarioRepository: UsuarioRepository,
+    private readonly senhaHasher: SenhaHasher,
+  ) {}
 
   async execute({ nome, email, senha }: Request): Promise<void> {
     const existingUsuario = await this.usuarioRepository.findByEmail(Usuario.normalizeEmail(email))
 
     if (existingUsuario) return
 
-    const usuario = Usuario.create(nome, email, await bcryptjs.hash(senha, 10))
+    const usuario = Usuario.create(nome, email, await this.senhaHasher.hash(senha))
     await this.usuarioRepository.save(usuario)
   }
 }

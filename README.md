@@ -1,9 +1,9 @@
 # Oficina API
 
-MVP do back-end do Sistema Integrado de Atendimento e Execução de Serviços de uma oficina mecânica, desenvolvido para o Tech Challenge da Fase 1 da pós-graduação FIAP SOAT (Software Architecture).
+Back-end do Sistema Integrado de Atendimento e Execução de Serviços de uma oficina mecânica, desenvolvido para o Tech Challenge da pós-graduação FIAP SOAT (Software Architecture). Nasceu como MVP na Fase 1 e evolui na Fase 2 com foco em qualidade, resiliência e escalabilidade.
 
 - Grupo 67: Anderson Goularte Patricio (RM378389)
-- Vídeo de apresentação: [youtu.be/SsgkOYAQypY](https://youtu.be/SsgkOYAQypY)
+- Vídeo de apresentação da Fase 1: [youtu.be/SsgkOYAQypY](https://youtu.be/SsgkOYAQypY)
 - Documentação DDD: [Event Storming](docs/ddd/event-storming.pdf), [diagramas](docs/ddd/diagramas.pdf) (UML, mapa de contextos e C4), [linguagem ubíqua](docs/ddd/linguagem-ubiqua.md) e o [board no Miro](https://miro.com/app/board/uXjVETvEsw4=/?share_link_id=103121745115)
 - Relatório de vulnerabilidades: [docs/vulnerabilidades.md](docs/vulnerabilidades.md)
 
@@ -11,14 +11,25 @@ MVP do back-end do Sistema Integrado de Atendimento e Execução de Serviços de
 
 Digitalizar o atendimento da oficina: cadastro de clientes, veículos, serviços e peças, abertura e acompanhamento da ordem de serviço, orçamento com aprovação do cliente e controle de estoque.
 
+### Objetivos da Fase 2
+
+Com o aumento da demanda e a expansão para novas unidades, a oficina precisa de um sistema disponível e que acompanhe os horários de pico. Os objetivos desta fase são:
+
+- **Qualidade do código:** aplicar Clean Code e Clean Architecture, com testes automatizados nos fluxos críticos.
+- **Evolução das APIs:** abertura da ordem com os dados do cliente e do veículo, consulta de status, aprovação ou recusa do orçamento por notificação externa, listagem por prioridade e atualização de status por e-mail.
+- **Escalabilidade:** executar a aplicação em Kubernetes, com o número de réplicas ajustado conforme o consumo.
+- **Automação:** provisionar a infraestrutura com Terraform e fazer o deploy pelo pipeline de CI/CD.
+
 ## Solução
 
 - **Cadastros:** clientes, veículos, serviços e materiais (peças e insumos) com CRUD completo. A exclusão é lógica (`deletedAt`) e, para clientes e veículos, cadastrar de novo o mesmo documento ou a mesma placa reativa o registro excluído.
 - **Ordem de serviço:** nasce como `RECEBIDA` e segue por `DIAGNOSTICO`, `AGUARDANDO_APROVACAO`, `EXECUCAO`, `FINALIZADA` e `ENTREGUE`. Cada ordem recebe um número e guarda o orçamento com os serviços e os materiais usados.
 - **Orçamento:** ao enviar o orçamento, o cliente recebe um e-mail com o número da ordem. Ele pode ser reenviado, aprovado ou rejeitado pela equipe e também pelo cliente, por rotas públicas que exigem o documento e a placa da ordem.
 - **Estoque:** a baixa dos materiais acontece na aprovação do orçamento. Há uma rota de reposição e a edição de um material preserva o estoque.
-- **Acompanhamento:** o cliente consulta suas ordens pela rota pública (documento e placa) e a equipe consulta o tempo médio de execução.
+- **Acompanhamento:** o cliente consulta suas ordens pela rota pública (documento e placa). A equipe consulta a situação atual de cada ordem e o tempo médio de execução.
+- **Listagem de ordens:** vem na sequência execução, aguardando aprovação, diagnóstico e recebida, com as mais antigas primeiro. As finalizadas e as entregues só aparecem quando filtradas pelo status.
 - **Autenticação:** as rotas da equipe exigem um token JWT, obtido no login. Um administrador é criado na subida da aplicação, se ainda não existir.
+- **Integração contínua:** cada pull request passa por lint, typecheck, build, testes com cobertura e build da imagem Docker no GitHub Actions.
 
 ## Arquitetura
 

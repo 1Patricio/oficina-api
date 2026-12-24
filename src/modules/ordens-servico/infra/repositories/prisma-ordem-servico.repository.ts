@@ -120,10 +120,15 @@ export class PrismaOrdemServicoRepository implements OrdemServicoRepository {
     return minutos
   }
 
-  async list(page: number, rpp: number, status?: StatusOrdemServico): Promise<Page<OrdemServico>> {
+  async list(page: number, rpp: number, status: StatusOrdemServico[]): Promise<Page<OrdemServico>> {
     const ordens = await this.ordens
-      .with((query) => status !== undefined && query.where({ status }))
-      .orderBy([(ordem) => ordem.dataRecebimento.asc(), (ordem) => ordem.id.asc()])
+      .where((ordem) => ordem.status.in(status))
+      // o PostgreSQL ordena o enum pela declaração no schema: desc traz EXECUCAO antes de RECEBIDA
+      .orderBy([
+        (ordem) => ordem.status.desc(),
+        (ordem) => ordem.dataRecebimento.asc(),
+        (ordem) => ordem.id.asc(),
+      ])
       .offset((page - 1) * rpp)
       .limit(rpp + 1)
       .all()

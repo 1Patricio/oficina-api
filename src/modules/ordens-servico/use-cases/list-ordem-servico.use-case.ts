@@ -19,12 +19,20 @@ type Response = {
   total: number
 }
 
+const STATUS_EM_ABERTO = [
+  StatusOrdemServico.EXECUCAO,
+  StatusOrdemServico.AGUARDANDO_APROVACAO,
+  StatusOrdemServico.DIAGNOSTICO,
+  StatusOrdemServico.RECEBIDA,
+]
+
 @Injectable()
 export class ListOrdemServico {
   constructor(private readonly ordemServicoRepository: OrdemServicoRepository) {}
 
   async execute({ page, rpp, status }: Request): Promise<Page<Response>> {
-    const ordens = await this.ordemServicoRepository.list(page, rpp, status)
+    const statusFilter = status ? [status] : STATUS_EM_ABERTO
+    const ordens = await this.ordemServicoRepository.list(page, rpp, statusFilter)
     return ordens.map((ordem) => ({
       id: ordem.id,
       numero: ordem.numero,

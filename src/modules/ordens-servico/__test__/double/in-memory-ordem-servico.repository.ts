@@ -1,7 +1,7 @@
 import { Page } from '../../../../shared/domain/page'
 import { OrdemServico } from '../../domain/ordem-servico'
 import { OrdemServicoRepository } from '../../domain/repositories/ordem-servico.repository'
-import type { StatusOrdemServico } from '../../domain/status-ordem-servico'
+import { StatusOrdemServico } from '../../domain/status-ordem-servico'
 
 export class InMemoryOrdemServicoRepository extends OrdemServicoRepository {
   private readonly itens = new Map<string, OrdemServico>()
@@ -25,9 +25,17 @@ export class InMemoryOrdemServicoRepository extends OrdemServicoRepository {
     return Promise.resolve(this.tempoMedioExecucaoMinutos)
   }
 
-  list(page: number, rpp: number, status?: StatusOrdemServico): Promise<Page<OrdemServico>> {
-    const filtradas = this.ordens.filter((ordem) => !status || ordem.status === status)
-    const list = filtradas.slice((page - 1) * rpp, page * rpp + 1)
+  list(page: number, rpp: number, status: StatusOrdemServico[]): Promise<Page<OrdemServico>> {
+    const statusOrder = Object.values(StatusOrdemServico)
+    const ordens = this.ordens
+      .filter((ordem) => status.includes(ordem.status))
+      .sort((ordemA, ordemB) => {
+        if (ordemA.status === ordemB.status) {
+          return ordemA.dataRecebimento.getTime() - ordemB.dataRecebimento.getTime()
+        }
+        return statusOrder.indexOf(ordemB.status) - statusOrder.indexOf(ordemA.status)
+      })
+    const list = ordens.slice((page - 1) * rpp, page * rpp + 1)
     return Promise.resolve(Page.create({ page, rpp, list }))
   }
 

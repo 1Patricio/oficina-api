@@ -26,14 +26,15 @@ export class InMemoryOrdemServicoRepository extends OrdemServicoRepository {
   }
 
   list(page: number, rpp: number, status: StatusOrdemServico[]): Promise<Page<OrdemServico>> {
-    const sequencia = Object.values(StatusOrdemServico)
+    const statusOrder = Object.values(StatusOrdemServico)
     const ordens = this.ordens
       .filter((ordem) => status.includes(ordem.status))
-      .sort(
-        (ordemA, ordemB) =>
-          sequencia.indexOf(ordemB.status) - sequencia.indexOf(ordemA.status) ||
-          ordemA.dataRecebimento.getTime() - ordemB.dataRecebimento.getTime(),
-      )
+      .sort((ordemA, ordemB) => {
+        if (ordemA.status === ordemB.status) {
+          return ordemA.dataRecebimento.getTime() - ordemB.dataRecebimento.getTime()
+        }
+        return statusOrder.indexOf(ordemB.status) - statusOrder.indexOf(ordemA.status)
+      })
     const list = ordens.slice((page - 1) * rpp, page * rpp + 1)
     return Promise.resolve(Page.create({ page, rpp, list }))
   }

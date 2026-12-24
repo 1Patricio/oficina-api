@@ -9,6 +9,21 @@ const clienteId = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'
 const veiculoId = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
 const servicoId = '6f1d3c2a-8b4e-4f7a-9c1d-2e3f4a5b6c7d'
 
+function ordemAguardandoAprovacao(): OrdemServico {
+  const ordem = OrdemServico.create(clienteId, veiculoId)
+  ordem.incluirServico(ItemServico.create(servicoId, 'Troca de óleo', Dinheiro.fromReais(150)))
+  ordem.iniciarDiagnostico()
+  ordem.enviarOrcamento()
+  return ordem
+}
+
+function ordemFinalizada(): OrdemServico {
+  const ordem = ordemAguardandoAprovacao()
+  ordem.aprovarOrcamento()
+  ordem.finalizar()
+  return ordem
+}
+
 describe('ListOrdemServico', () => {
   let repository: InMemoryOrdemServicoRepository
   let listOrdemServico: ListOrdemServico
@@ -101,18 +116,3 @@ describe('ListOrdemServico', () => {
     ])
   })
 })
-
-function ordemAguardandoAprovacao(): OrdemServico {
-  const ordem = OrdemServico.create(clienteId, veiculoId)
-  ordem.incluirServico(ItemServico.create(servicoId, 'Troca de óleo', Dinheiro.fromReais(150)))
-  ordem.iniciarDiagnostico()
-  ordem.enviarOrcamento()
-  return ordem
-}
-
-function ordemFinalizada(): OrdemServico {
-  const ordem = ordemAguardandoAprovacao()
-  ordem.aprovarOrcamento()
-  ordem.finalizar()
-  return ordem
-}

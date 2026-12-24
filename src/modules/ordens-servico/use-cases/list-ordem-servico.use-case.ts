@@ -31,8 +31,8 @@ export class ListOrdemServico {
   constructor(private readonly ordemServicoRepository: OrdemServicoRepository) {}
 
   async execute({ page, rpp, status }: Request): Promise<Page<Response>> {
-    const statusListados = status ? [status] : STATUS_EM_ABERTO
-    const ordens = await this.ordemServicoRepository.list(page, rpp, statusListados)
+    const statusFilter = status ? [status] : STATUS_EM_ABERTO
+    const ordens = await this.ordemServicoRepository.list(page, rpp, statusFilter)
     return ordens.map((ordem) => ({
       id: ordem.id,
       numero: ordem.numero,

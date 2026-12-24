@@ -2,7 +2,7 @@
   "name": "oficina-api",
   "version": "0.1.0",
   "private": true,
-  "description": "MVP do back-end do Sistema Integrado de Atendimento e Execução de Serviços de uma oficina mecânica (FIAP SOAT — Tech Challenge Fase 1).",
+  "description": "Back-end do Sistema Integrado de Atendimento e Execução de Serviços de uma oficina mecânica (FIAP SOAT — Tech Challenge).",
   "engines": {
     "node": ">=24"
   },

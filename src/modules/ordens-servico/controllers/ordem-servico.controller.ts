@@ -24,6 +24,7 @@ import { EntregarOrdemServico } from '../use-cases/entregar-ordem-servico.use-ca
 import { EnviarOrcamento } from '../use-cases/enviar-orcamento.use-case'
 import { FinalizarOrdemServico } from '../use-cases/finalizar-ordem-servico.use-case'
 import { GetOrdemServico } from '../use-cases/get-ordem-servico.use-case'
+import { GetStatusOrdemServico } from '../use-cases/get-status-ordem-servico.use-case'
 import { GetTempoMedio } from '../use-cases/get-tempo-medio.use-case'
 import { IncluirItens } from '../use-cases/incluir-itens.use-case'
 import { IniciarDiagnostico } from '../use-cases/iniciar-diagnostico.use-case'
@@ -37,6 +38,7 @@ import {
   CreateOrdemServicoResponseDTO,
   ListOrdensServicoResponseDTO,
   OrdemServicoResponseDTO,
+  StatusOrdemServicoResponseDTO,
   TempoMedioResponseDTO,
 } from './dtos/ordem-servico-response.dto'
 
@@ -53,6 +55,9 @@ export class OrdemServicoController {
 
   @Inject(GetOrdemServico)
   private readonly getOrdemServico: GetOrdemServico
+
+  @Inject(GetStatusOrdemServico)
+  private readonly getStatusOrdemServico: GetStatusOrdemServico
 
   @Inject(GetTempoMedio)
   private readonly getTempoMedio: GetTempoMedio
@@ -104,6 +109,13 @@ export class OrdemServicoController {
   @ApiOkResponse({ type: OrdemServicoResponseDTO })
   get(@Param('id', ParseIdPipe) ordemServicoId: string) {
     return this.getOrdemServico.execute({ ordemServicoId })
+  }
+
+  @Get('/:id/status')
+  @ApiOperation({ summary: 'Informa a situação atual da ordem de serviço' })
+  @ApiOkResponse({ type: StatusOrdemServicoResponseDTO })
+  getStatus(@Param('id', ParseIdPipe) ordemServicoId: string) {
+    return this.getStatusOrdemServico.execute({ ordemServicoId })
   }
 
   @Post('/:id/itens')

@@ -137,7 +137,7 @@ As rotas de `/clientes`, `/veiculos`, `/servicos`, `/materiais` e `/ordens-servi
 | Saúde e login | `GET /ping` e `POST /auth/login` |
 | Clientes, veículos, serviços e materiais | `POST /`, `GET /`, `GET /:id`, `PUT /:id` e `DELETE /:id` em cada recurso |
 | Reposição de estoque | `POST /materiais/:id/reposicao` |
-| Ordem de serviço (equipe) | `POST /ordens-servico`, `GET /ordens-servico`, `GET /ordens-servico/:id`, `GET /ordens-servico/tempo-medio` |
+| Ordem de serviço (equipe) | `POST /ordens-servico`, `GET /ordens-servico`, `GET /ordens-servico/:id`, `GET /ordens-servico/:id/status`, `GET /ordens-servico/tempo-medio` |
 | Fluxo da ordem | `POST /ordens-servico/:id/` com `itens`, `iniciar-diagnostico`, `enviar-orcamento`, `reenviar-orcamento`, `aprovar-orcamento`, `rejeitar-orcamento`, `finalizar` e `entregar` |
 | Consulta e resposta do cliente | `GET /public/ordens-servico?documento=&placa=`, `POST /public/ordens-servico/:id/aprovar-orcamento` e `POST /public/ordens-servico/:id/rejeitar-orcamento` |
 

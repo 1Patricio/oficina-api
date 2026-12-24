@@ -19,6 +19,7 @@ import { EntregarOrdemServico } from './use-cases/entregar-ordem-servico.use-cas
 import { EnviarOrcamento } from './use-cases/enviar-orcamento.use-case'
 import { FinalizarOrdemServico } from './use-cases/finalizar-ordem-servico.use-case'
 import { GetOrdemServico } from './use-cases/get-ordem-servico.use-case'
+import { GetStatusOrdemServico } from './use-cases/get-status-ordem-servico.use-case'
 import { GetTempoMedio } from './use-cases/get-tempo-medio.use-case'
 import { IncluirItens } from './use-cases/incluir-itens.use-case'
 import { IniciarDiagnostico } from './use-cases/iniciar-diagnostico.use-case'
@@ -50,6 +51,7 @@ import { RejeitarOrcamentoPublic } from './use-cases/rejeitar-orcamento-public.u
     ListOrdemServico,
     ListOrdensServicoPublic,
     GetOrdemServico,
+    GetStatusOrdemServico,
     GetTempoMedio,
     IncluirItens,
     IniciarDiagnostico,

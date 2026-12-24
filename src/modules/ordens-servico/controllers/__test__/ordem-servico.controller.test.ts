@@ -294,6 +294,47 @@ describe('GET /ordens-servico/:id', () => {
   })
 })
 
+describe('GET /ordens-servico/:id/status', () => {
+  let app: INestApplication
+  let repository: InMemoryOrdemServicoRepository
+
+  beforeEach(async () => {
+    repository = new InMemoryOrdemServicoRepository()
+
+    const moduleRef = await Test.createTestingModule({
+      imports: [AppModule],
+    })
+      .overrideProvider(PrismaService)
+      .useValue({})
+      .overrideGuard(JwtAuthGuard)
+      .useValue({ canActivate: () => true })
+      .overrideProvider(OrdemServicoRepository)
+      .useValue(repository)
+      .compile()
+
+    app = moduleRef.createNestApplication()
+    await app.init()
+  })
+
+  afterEach(async () => {
+    await app.close()
+  })
+
+  it('responde 200 com o id, o número e o status atual da ordem', async () => {
+    const ordem = ordemComOrcamento()
+    await repository.save(ordem)
+
+    const response = await request(app.getHttpServer()).get(`/ordens-servico/${ordem.id}/status`)
+
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual({
+      id: ordem.id,
+      numero: 1,
+      status: StatusOrdemServico.AGUARDANDO_APROVACAO,
+    })
+  })
+})
+
 describe('POST /ordens-servico/:id/iniciar-diagnostico', () => {
   let app: INestApplication
   let repository: InMemoryOrdemServicoRepository

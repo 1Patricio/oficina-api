@@ -59,6 +59,12 @@ export class OrdemServicoResponseDTO {
   total: number
 }
 
+export class StatusOrdemServicoResponseDTO {
+  id: string
+  numero: number
+  status: StatusOrdemServico
+}
+
 export class TempoMedioResponseDTO {
   tempoMedioMinutos: number | null
 }

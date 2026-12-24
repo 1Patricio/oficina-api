@@ -167,7 +167,9 @@ describe('GET /ordens-servico', () => {
   })
 
   it('responde 200 com a página pedida e o total em reais', async () => {
-    await repository.save(OrdemServico.create(clienteId, veiculoId))
+    const primeira = ordemComOrcamento()
+    primeira.aprovarOrcamento()
+    await repository.save(primeira)
     const segunda = ordemComOrcamento()
     await repository.save(segunda)
 

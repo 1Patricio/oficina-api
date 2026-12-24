@@ -22,7 +22,7 @@ Digitalizar o atendimento da oficina: cadastro de clientes, veículos, serviços
 
 ## Arquitetura
 
-O código segue DDD, com um módulo por contexto e as camadas separadas dentro de cada um:
+O código segue DDD e Clean Architecture, com um módulo por contexto e as camadas separadas dentro de cada um:
 
 ```text
 src/
@@ -48,7 +48,15 @@ Cada módulo tem a mesma divisão interna:
 └── __test__/     # dublês de teste do módulo
 ```
 
-O domínio não depende de NestJS nem de Prisma: os casos de uso falam com contratos de repositório, e a camada `infra` os implementa. Os testes ficam em `__test__` ao lado de cada camada.
+As dependências apontam sempre para o domínio:
+
+- `domain` não depende das outras camadas, nem de NestJS ou Prisma.
+- `use-cases` depende só do domínio e fala com contratos de repositório. Do NestJS, usa apenas o `@Injectable`.
+- `infra` implementa os contratos do domínio, com Prisma, SMTP, bcrypt e JWT.
+- `controllers` recebe a requisição e chama os casos de uso.
+- O arquivo `.module.ts` de cada módulo liga os contratos às implementações.
+
+Os testes ficam em `__test__` ao lado de cada camada.
 
 A documentação DDD fica em `docs/ddd/`, exportada do [board do Miro](https://miro.com/app/board/uXjVETvEsw4=/?share_link_id=103121745115):
 

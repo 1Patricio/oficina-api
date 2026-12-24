@@ -75,6 +75,28 @@ A documentação DDD fica em `docs/ddd/`, exportada do [board do Miro](https://m
 - [`diagramas.pdf`](docs/ddd/diagramas.pdf): diagrama de classes UML, mapa de contextos e modelo C4 (contexto, contêineres e componentes).
 - [`linguagem-ubiqua.md`](docs/ddd/linguagem-ubiqua.md): glossário dos termos do domínio e onde aparecem no código.
 
+### Componentes da aplicação
+
+A API é um único serviço NestJS. As setas entre os módulos mostram quem depende de quem:
+
+```mermaid
+flowchart LR
+  equipe([Equipe da oficina]) -->|REST com JWT| api
+  cliente([Cliente]) -->|rotas públicas| api
+  subgraph api [API NestJS]
+    os[ordens-servico] --> clientes
+    os --> veiculos
+    os --> servicos
+    os --> estoque
+    veiculos --> clientes
+    servicos --> estoque
+    usuarios
+  end
+  api -->|Prisma| banco[(PostgreSQL)]
+  api -->|SMTP| email[Servidor de e-mail]
+  email -->|orçamento| cliente
+```
+
 ## Tecnologias
 
 - TypeScript e Node.js 24

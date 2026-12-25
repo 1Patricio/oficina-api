@@ -5,6 +5,7 @@ Back-end do Sistema Integrado de Atendimento e Execução de Serviços de uma of
 - Grupo 67: Anderson Goularte Patricio (RM378389)
 - Vídeo de apresentação da Fase 1: [youtu.be/SsgkOYAQypY](https://youtu.be/SsgkOYAQypY)
 - Documentação DDD: [Event Storming](docs/ddd/event-storming.pdf), [diagramas](docs/ddd/diagramas.pdf) (UML, mapa de contextos e C4), [linguagem ubíqua](docs/ddd/linguagem-ubiqua.md) e o [board no Miro](https://miro.com/app/board/uXjVETvEsw4=/?share_link_id=103121745115)
+- Collection completa das APIs: [docs/openapi.json](docs/openapi.json)
 - Relatório de vulnerabilidades: [docs/vulnerabilidades.md](docs/vulnerabilidades.md)
 
 ## Objetivo
@@ -188,6 +189,14 @@ A rota `POST /webhooks/orcamentos` não usa o login. Ela exige o `WEBHOOK_TOKEN`
 | Resposta do orçamento por sistema externo | `POST /webhooks/orcamentos` |
 
 O detalhe de cada rota (corpo, query e respostas) está no Swagger.
+
+A collection completa está em [`docs/openapi.json`](docs/openapi.json), gerada pelo Swagger. Ela pode ser importada no Postman ou no Bruno. Depois de importar, defina a variável `baseUrl` como `http://localhost:3000`.
+
+Quando uma rota mudar, gere o arquivo de novo com a API no ar:
+
+```bash
+curl http://localhost:3000/docs-json -o docs/openapi.json
+```
 
 ## Fluxo da ordem de serviço
 

@@ -1,0 +1,1051 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/ping": {
+      "get": {
+        "operationId": "PingController_ping",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Ping"]
+      }
+    },
+    "/clientes": {
+      "post": {
+        "operationId": "ClienteController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateClienteDTO" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Clientes"]
+      },
+      "get": {
+        "operationId": "ClienteController_list",
+        "parameters": [
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Clientes"]
+      }
+    },
+    "/clientes/{id}": {
+      "get": {
+        "operationId": "ClienteController_get",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Clientes"]
+      },
+      "put": {
+        "operationId": "ClienteController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateClienteDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Clientes"]
+      },
+      "delete": {
+        "operationId": "ClienteController_delete",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Clientes"]
+      }
+    },
+    "/materiais": {
+      "post": {
+        "operationId": "MaterialController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateMaterialDTO" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      },
+      "get": {
+        "operationId": "MaterialController_list",
+        "parameters": [
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      }
+    },
+    "/materiais/{id}": {
+      "get": {
+        "operationId": "MaterialController_get",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      },
+      "put": {
+        "operationId": "MaterialController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateMaterialDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      },
+      "delete": {
+        "operationId": "MaterialController_delete",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      }
+    },
+    "/materiais/{id}/reposicao": {
+      "post": {
+        "operationId": "MaterialController_repor",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ReporEstoqueDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Estoque"]
+      }
+    },
+    "/veiculos": {
+      "post": {
+        "operationId": "VeiculoController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateVeiculoDTO" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Veículos"]
+      },
+      "get": {
+        "operationId": "VeiculoController_list",
+        "parameters": [
+          { "name": "busca", "required": false, "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Veículos"]
+      }
+    },
+    "/veiculos/{id}": {
+      "get": {
+        "operationId": "VeiculoController_get",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Veículos"]
+      },
+      "put": {
+        "operationId": "VeiculoController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateVeiculoDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Veículos"]
+      },
+      "delete": {
+        "operationId": "VeiculoController_delete",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Veículos"]
+      }
+    },
+    "/servicos": {
+      "post": {
+        "operationId": "ServicoController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateServicoDTO" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Serviços"]
+      },
+      "get": {
+        "operationId": "ServicoController_list",
+        "parameters": [
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Serviços"]
+      }
+    },
+    "/servicos/{id}": {
+      "get": {
+        "operationId": "ServicoController_get",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Serviços"]
+      },
+      "put": {
+        "operationId": "ServicoController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateServicoDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Serviços"]
+      },
+      "delete": {
+        "operationId": "ServicoController_delete",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Serviços"]
+      }
+    },
+    "/ordens-servico": {
+      "post": {
+        "operationId": "OrdemServicoController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateOrdemServicoDTO" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CreateOrdemServicoResponseDTO" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Abre uma ordem de serviço para um veículo",
+        "tags": ["Ordens de serviço"]
+      },
+      "get": {
+        "operationId": "OrdemServicoController_list",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RECEBIDA",
+                "DIAGNOSTICO",
+                "AGUARDANDO_APROVACAO",
+                "EXECUCAO",
+                "FINALIZADA",
+                "ENTREGUE"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ListOrdensServicoResponseDTO" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/tempo-medio": {
+      "get": {
+        "operationId": "OrdemServicoController_tempoMedio",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TempoMedioResponseDTO" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}": {
+      "get": {
+        "operationId": "OrdemServicoController_get",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OrdemServicoResponseDTO" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/status": {
+      "get": {
+        "operationId": "OrdemServicoController_getStatus",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StatusOrdemServicoResponseDTO" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Informa a situação atual da ordem de serviço",
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/itens": {
+      "post": {
+        "operationId": "OrdemServicoController_incluir",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/IncluirItensDTO" } }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/iniciar-diagnostico": {
+      "post": {
+        "operationId": "OrdemServicoController_iniciar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/enviar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoController_enviar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "Envia o orçamento ao cliente por e-mail",
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/reenviar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoController_reenviar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/aprovar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoController_aprovar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "Aprova o orçamento e baixa os materiais do estoque",
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/rejeitar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoController_rejeitar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/finalizar": {
+      "post": {
+        "operationId": "OrdemServicoController_finalizar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/ordens-servico/{id}/entregar": {
+      "post": {
+        "operationId": "OrdemServicoController_entregar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "tags": ["Ordens de serviço"]
+      }
+    },
+    "/public/ordens-servico": {
+      "get": {
+        "operationId": "OrdemServicoPublicController_list",
+        "parameters": [
+          { "name": "documento", "required": true, "in": "query", "schema": { "type": "string" } },
+          { "name": "placa", "required": true, "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          },
+          {
+            "name": "rpp",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [{ "$ref": "#/components/schemas/Object" }]
+            }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Ordens de serviço (público)"]
+      }
+    },
+    "/public/ordens-servico/{id}/aprovar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoPublicController_aprovar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ResponderOrcamentoPublicDTO" }
+            }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "summary": "Aprova o orçamento com o documento do cliente e a placa do veículo",
+        "tags": ["Ordens de serviço (público)"]
+      }
+    },
+    "/public/ordens-servico/{id}/rejeitar-orcamento": {
+      "post": {
+        "operationId": "OrdemServicoPublicController_rejeitar",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ResponderOrcamentoPublicDTO" }
+            }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "summary": "Rejeita o orçamento com o documento do cliente e a placa do veículo",
+        "tags": ["Ordens de serviço (público)"]
+      }
+    },
+    "/webhooks/orcamentos": {
+      "post": {
+        "operationId": "OrcamentoWebhookController_responder",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ResponderOrcamentoWebhookDTO" }
+            }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "webhook": [] }],
+        "summary": "Recebe de um sistema externo a aprovação ou a recusa do orçamento",
+        "tags": ["Webhooks"]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LoginDTO" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        },
+        "tags": ["Autenticação"]
+      }
+    }
+  },
+  "info": {
+    "title": "Oficina API",
+    "description": "Sistema Integrado de Atendimento e Execução de Serviços de uma oficina mecânica.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" },
+      "webhook": {
+        "scheme": "bearer",
+        "bearerFormat": "Token fixo",
+        "type": "http",
+        "description": "Valor do WEBHOOK_TOKEN"
+      }
+    },
+    "schemas": {
+      "CreateClienteDTO": {
+        "type": "object",
+        "properties": {
+          "documento": { "type": "string" },
+          "nome": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        },
+        "required": ["documento", "nome", "email"]
+      },
+      "Object": { "type": "object", "properties": {} },
+      "UpdateClienteDTO": {
+        "type": "object",
+        "properties": {
+          "documento": { "type": "string" },
+          "nome": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        },
+        "required": ["documento", "nome", "email"]
+      },
+      "CreateMaterialDTO": {
+        "type": "object",
+        "properties": {
+          "nome": { "type": "string" },
+          "precoUnitario": { "type": "number" },
+          "estoque": { "type": "number" }
+        },
+        "required": ["nome", "precoUnitario", "estoque"]
+      },
+      "UpdateMaterialDTO": {
+        "type": "object",
+        "properties": {
+          "nome": { "type": "string" },
+          "precoUnitario": { "type": "number" },
+          "estoque": { "type": "number" }
+        },
+        "required": ["nome", "precoUnitario", "estoque"]
+      },
+      "ReporEstoqueDTO": {
+        "type": "object",
+        "properties": { "quantidade": { "type": "number" } },
+        "required": ["quantidade"]
+      },
+      "CreateVeiculoDTO": {
+        "type": "object",
+        "properties": {
+          "placa": { "type": "string" },
+          "ano": { "type": "number" },
+          "marca": { "type": "string" },
+          "modelo": { "type": "string" },
+          "clienteId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["placa", "ano", "marca", "modelo"]
+      },
+      "UpdateVeiculoDTO": {
+        "type": "object",
+        "properties": {
+          "placa": { "type": "string" },
+          "ano": { "type": "number" },
+          "marca": { "type": "string" },
+          "modelo": { "type": "string" },
+          "clienteId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["placa", "ano", "marca", "modelo"]
+      },
+      "MaterialNecessarioDTO": {
+        "type": "object",
+        "properties": {
+          "materialId": { "type": "string", "format": "uuid" },
+          "quantidade": { "type": "number" }
+        },
+        "required": ["materialId", "quantidade"]
+      },
+      "CreateServicoDTO": {
+        "type": "object",
+        "properties": {
+          "nome": { "type": "string" },
+          "descricao": { "type": "string" },
+          "preco": { "type": "number" },
+          "materiais": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MaterialNecessarioDTO" }
+          }
+        },
+        "required": ["nome", "descricao", "preco"]
+      },
+      "UpdateServicoDTO": {
+        "type": "object",
+        "properties": {
+          "nome": { "type": "string" },
+          "descricao": { "type": "string" },
+          "preco": { "type": "number" },
+          "materiais": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MaterialNecessarioDTO" }
+          }
+        },
+        "required": ["nome", "descricao", "preco"]
+      },
+      "MaterialOrdemServicoDTO": {
+        "type": "object",
+        "properties": {
+          "materialId": { "type": "string", "format": "uuid" },
+          "quantidade": { "type": "number" }
+        },
+        "required": ["materialId", "quantidade"]
+      },
+      "CreateOrdemServicoDTO": {
+        "type": "object",
+        "properties": {
+          "documento": { "type": "string" },
+          "veiculoId": { "type": "string", "format": "uuid" },
+          "servicoIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+          "materiais": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MaterialOrdemServicoDTO" }
+          }
+        },
+        "required": ["documento", "veiculoId"]
+      },
+      "CreateOrdemServicoResponseDTO": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      },
+      "OrdemServicoResumoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "numero": { "type": "number" },
+          "clienteId": { "type": "string" },
+          "veiculoId": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RECEBIDA",
+              "DIAGNOSTICO",
+              "AGUARDANDO_APROVACAO",
+              "EXECUCAO",
+              "FINALIZADA",
+              "ENTREGUE"
+            ]
+          },
+          "dataRecebimento": { "format": "date-time", "type": "string" },
+          "total": { "type": "number" }
+        },
+        "required": ["id", "numero", "clienteId", "veiculoId", "status", "dataRecebimento", "total"]
+      },
+      "ListOrdensServicoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "number" },
+          "rpp": { "type": "number" },
+          "more": { "type": "boolean" },
+          "list": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/OrdemServicoResumoResponseDTO" }
+          }
+        },
+        "required": ["page", "rpp", "more", "list"]
+      },
+      "TempoMedioResponseDTO": {
+        "type": "object",
+        "properties": { "tempoMedioMinutos": { "type": "number", "nullable": true } },
+        "required": ["tempoMedioMinutos"]
+      },
+      "ItemServicoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "servicoId": { "type": "string" },
+          "nome": { "type": "string" },
+          "preco": { "type": "number" }
+        },
+        "required": ["servicoId", "nome", "preco"]
+      },
+      "ItemMaterialResponseDTO": {
+        "type": "object",
+        "properties": {
+          "materialId": { "type": "string" },
+          "nome": { "type": "string" },
+          "precoUnitario": { "type": "number" },
+          "quantidade": { "type": "number" },
+          "subtotal": { "type": "number" }
+        },
+        "required": ["materialId", "nome", "precoUnitario", "quantidade", "subtotal"]
+      },
+      "OrcamentoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "valor": { "type": "number" },
+          "status": { "type": "string", "enum": ["PENDENTE", "APROVADO", "REJEITADO"] },
+          "dataEnvio": { "format": "date-time", "type": "string" },
+          "dataResposta": { "format": "date-time", "type": "string", "nullable": true }
+        },
+        "required": ["valor", "status", "dataEnvio", "dataResposta"]
+      },
+      "OrdemServicoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "numero": { "type": "number" },
+          "clienteId": { "type": "string" },
+          "veiculoId": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RECEBIDA",
+              "DIAGNOSTICO",
+              "AGUARDANDO_APROVACAO",
+              "EXECUCAO",
+              "FINALIZADA",
+              "ENTREGUE"
+            ]
+          },
+          "dataRecebimento": { "format": "date-time", "type": "string" },
+          "dataInicio": { "format": "date-time", "type": "string", "nullable": true },
+          "dataFinalizacao": { "format": "date-time", "type": "string", "nullable": true },
+          "dataEntrega": { "format": "date-time", "type": "string", "nullable": true },
+          "servicos": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ItemServicoResponseDTO" }
+          },
+          "materiais": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ItemMaterialResponseDTO" }
+          },
+          "orcamentos": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/OrcamentoResponseDTO" }
+          },
+          "total": { "type": "number" }
+        },
+        "required": [
+          "id",
+          "numero",
+          "clienteId",
+          "veiculoId",
+          "status",
+          "dataRecebimento",
+          "dataInicio",
+          "dataFinalizacao",
+          "dataEntrega",
+          "servicos",
+          "materiais",
+          "orcamentos",
+          "total"
+        ]
+      },
+      "StatusOrdemServicoResponseDTO": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "numero": { "type": "number" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RECEBIDA",
+              "DIAGNOSTICO",
+              "AGUARDANDO_APROVACAO",
+              "EXECUCAO",
+              "FINALIZADA",
+              "ENTREGUE"
+            ]
+          }
+        },
+        "required": ["id", "numero", "status"]
+      },
+      "IncluirItensDTO": {
+        "type": "object",
+        "properties": {
+          "servicoIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+          "materiais": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MaterialOrdemServicoDTO" }
+          }
+        }
+      },
+      "ResponderOrcamentoPublicDTO": {
+        "type": "object",
+        "properties": { "documento": { "type": "string" }, "placa": { "type": "string" } },
+        "required": ["documento", "placa"]
+      },
+      "ResponderOrcamentoWebhookDTO": {
+        "type": "object",
+        "properties": {
+          "ordemServicoId": { "type": "string", "format": "uuid" },
+          "status": { "type": "string", "enum": ["APROVADO", "REJEITADO"] }
+        },
+        "required": ["ordemServicoId", "status"]
+      },
+      "LoginDTO": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "senha": { "type": "string" }
+        },
+        "required": ["email", "senha"]
+      }
+    }
+  }
+}

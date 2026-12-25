@@ -16,9 +16,11 @@ import { MaterialRepository } from '../../../estoque/domain/repositories/materia
 import { InMemoryVeiculoRepository } from '../../../veiculos/__test__/double/in-memory-veiculo.repository'
 import { VeiculoRepository } from '../../../veiculos/domain/repositories/veiculo.repository'
 import { Veiculo } from '../../../veiculos/domain/veiculo'
+import { InMemoryNotificadorStatus } from '../../__test__/double/in-memory-notificador-status'
 import { InMemoryOrdemServicoRepository } from '../../__test__/double/in-memory-ordem-servico.repository'
 import { ItemMaterial } from '../../domain/item-material'
 import { ItemServico } from '../../domain/item-servico'
+import { NotificadorStatus } from '../../domain/notificadores/notificador-status'
 import { OrdemServico } from '../../domain/ordem-servico'
 import { OrdemServicoRepository } from '../../domain/repositories/ordem-servico.repository'
 import { StatusOrdemServico } from '../../domain/status-ordem-servico'
@@ -129,10 +131,12 @@ describe('GET /public/ordens-servico', () => {
 describe('POST /public/ordens-servico/:id/aprovar-orcamento', () => {
   let app: INestApplication
   let ordem: OrdemServico
+  let notificador: InMemoryNotificadorStatus
 
   const identificacao = { documento: '529.982.247-25', placa: 'ABC1234' }
 
   beforeEach(async () => {
+    notificador = new InMemoryNotificadorStatus()
     const repository = new InMemoryOrdemServicoRepository()
     const clienteRepository = new InMemoryClienteRepository()
     const veiculoRepository = new InMemoryVeiculoRepository()
@@ -166,6 +170,8 @@ describe('POST /public/ordens-servico/:id/aprovar-orcamento', () => {
       .useValue(new InMemoryMaterialRepository())
       .overrideProvider(TransactionManager)
       .useValue(new InMemoryTransactionManager())
+      .overrideProvider(NotificadorStatus)
+      .useValue(notificador)
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -176,13 +182,16 @@ describe('POST /public/ordens-servico/:id/aprovar-orcamento', () => {
     await app.close()
   })
 
-  it('responde 204 e move a ordem do cliente para execução', async () => {
+  it('responde 204, move a ordem do cliente para execução e avisa o cliente', async () => {
     const response = await request(app.getHttpServer())
       .post(`/public/ordens-servico/${ordem.id}/aprovar-orcamento`)
       .send(identificacao)
 
     expect(response.status).toBe(204)
     expect(ordem.status).toBe(StatusOrdemServico.EXECUCAO)
+    expect(notificador.notificacoes.map((notificacao) => notificacao.email)).toEqual([
+      'maria@email.com',
+    ])
   })
 
   it('responde 404 com o documento de outro cliente e não aprova', async () => {
@@ -228,6 +237,8 @@ describe('POST /public/ordens-servico/:id/rejeitar-orcamento', () => {
       .useValue(clienteRepository)
       .overrideProvider(VeiculoRepository)
       .useValue(veiculoRepository)
+      .overrideProvider(NotificadorStatus)
+      .useValue(new InMemoryNotificadorStatus())
       .compile()
 
     app = moduleRef.createNestApplication()

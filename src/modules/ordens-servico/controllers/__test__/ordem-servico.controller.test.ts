@@ -30,6 +30,7 @@ import { OrdemServico } from '../../domain/ordem-servico'
 import { OrdemServicoRepository } from '../../domain/repositories/ordem-servico.repository'
 import { StatusOrcamento } from '../../domain/status-orcamento'
 import { StatusOrdemServico } from '../../domain/status-ordem-servico'
+import { NotificarStatusCliente } from '../../use-cases/notificar-status-cliente'
 
 const clienteId = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'
 const veiculoId = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
@@ -351,6 +352,8 @@ describe('POST /ordens-servico/:id/iniciar-diagnostico', () => {
       .useValue({ canActivate: () => true })
       .overrideProvider(OrdemServicoRepository)
       .useValue(repository)
+      .overrideProvider(NotificarStatusCliente)
+      .useValue({ execute: vi.fn() })
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -611,6 +614,8 @@ describe('POST /ordens-servico/:id/aprovar-orcamento', () => {
       .useValue(materialRepository)
       .overrideProvider(TransactionManager)
       .useValue(new InMemoryTransactionManager())
+      .overrideProvider(NotificarStatusCliente)
+      .useValue({ execute: vi.fn() })
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -654,6 +659,8 @@ describe('POST /ordens-servico/:id/rejeitar-orcamento', () => {
       .useValue({ canActivate: () => true })
       .overrideProvider(OrdemServicoRepository)
       .useValue(repository)
+      .overrideProvider(NotificarStatusCliente)
+      .useValue({ execute: vi.fn() })
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -696,6 +703,8 @@ describe('POST /ordens-servico/:id/finalizar', () => {
       .useValue({ canActivate: () => true })
       .overrideProvider(OrdemServicoRepository)
       .useValue(repository)
+      .overrideProvider(NotificarStatusCliente)
+      .useValue({ execute: vi.fn() })
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -736,6 +745,8 @@ describe('POST /ordens-servico/:id/entregar', () => {
       .useValue({ canActivate: () => true })
       .overrideProvider(OrdemServicoRepository)
       .useValue(repository)
+      .overrideProvider(NotificarStatusCliente)
+      .useValue({ execute: vi.fn() })
       .compile()
 
     app = moduleRef.createNestApplication()

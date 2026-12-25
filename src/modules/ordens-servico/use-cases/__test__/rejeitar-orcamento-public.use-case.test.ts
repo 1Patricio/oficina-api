@@ -11,6 +11,7 @@ import { ItemServico } from '../../domain/item-servico'
 import { OrdemServico } from '../../domain/ordem-servico'
 import { StatusOrdemServico } from '../../domain/status-ordem-servico'
 import { EnsureOrdemServicoCliente } from '../ensure-ordem-servico-cliente'
+import type { NotificarStatusCliente } from '../notificar-status-cliente'
 import { RejeitarOrcamento } from '../rejeitar-orcamento.use-case'
 import { RejeitarOrcamentoPublic } from '../rejeitar-orcamento-public.use-case'
 
@@ -46,7 +47,9 @@ describe('RejeitarOrcamentoPublic', () => {
 
     rejeitarOrcamentoPublic = new RejeitarOrcamentoPublic(
       new EnsureOrdemServicoCliente(clienteRepository, veiculoRepository, ordemServicoRepository),
-      new RejeitarOrcamento(ordemServicoRepository),
+      new RejeitarOrcamento(ordemServicoRepository, {
+        execute: vi.fn(),
+      } as unknown as NotificarStatusCliente),
     )
   })
 

@@ -27,7 +27,7 @@ Com o aumento da demanda e a expansão para novas unidades, a oficina precisa de
 - **Ordem de serviço:** nasce como `RECEBIDA` e segue por `DIAGNOSTICO`, `AGUARDANDO_APROVACAO`, `EXECUCAO`, `FINALIZADA` e `ENTREGUE`. Cada ordem recebe um número e guarda o orçamento com os serviços e os materiais usados.
 - **Orçamento:** ao enviar o orçamento, o cliente recebe um e-mail com o número da ordem. Ele pode ser reenviado, aprovado ou rejeitado pela equipe e também pelo cliente, por rotas públicas que exigem o documento e a placa da ordem. Um sistema externo pode enviar a aprovação ou a recusa por um webhook protegido por token.
 - **Estoque:** a baixa dos materiais acontece na aprovação do orçamento. Há uma rota de reposição e a edição de um material preserva o estoque.
-- **Acompanhamento:** o cliente consulta suas ordens pela rota pública (documento e placa). A equipe consulta a situação atual de cada ordem e o tempo médio de execução.
+- **Acompanhamento:** o cliente consulta suas ordens pela rota pública (documento e placa) e recebe um e-mail quando a ordem entra em `DIAGNOSTICO`, `EXECUCAO`, `FINALIZADA` ou `ENTREGUE`. A equipe consulta a situação atual de cada ordem e o tempo médio de execução.
 - **Listagem de ordens:** vem na sequência execução, aguardando aprovação, diagnóstico e recebida, com as mais antigas primeiro. As finalizadas e as entregues só aparecem quando filtradas pelo status.
 - **Autenticação:** as rotas da equipe exigem um token JWT, obtido no login. Um administrador é criado na subida da aplicação, se ainda não existir.
 - **Integração contínua:** cada pull request passa por lint, typecheck, build, testes com cobertura e build da imagem Docker no GitHub Actions.
@@ -63,7 +63,7 @@ Cada módulo tem a mesma divisão interna:
 As dependências apontam sempre para o domínio:
 
 - `domain` não depende das outras camadas, nem de NestJS ou Prisma.
-- `use-cases` depende só do domínio e fala com contratos de repositório. Do NestJS, usa apenas o `@Injectable`.
+- `use-cases` depende só do domínio e fala com contratos de repositório. Do NestJS, usa apenas o `@Injectable` e o `Logger`.
 - `infra` implementa os contratos do domínio, com Prisma, SMTP, bcrypt e JWT.
 - `controllers` recebe a requisição e chama os casos de uso.
 - O arquivo `.module.ts` de cada módulo liga os contratos às implementações.
@@ -96,7 +96,7 @@ flowchart LR
   end
   api -->|Prisma| banco[(PostgreSQL)]
   api -->|SMTP| email[Servidor de e-mail]
-  email -->|orçamento| cliente
+  email -->|orçamento e status da ordem| cliente
 ```
 
 ## Tecnologias
@@ -132,7 +132,7 @@ cp .env.example .env
 | `PORT` | Porta da API (padrão `3000`) |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Credenciais do PostgreSQL usadas pelo Docker Compose |
 | `DATABASE_URL` | Conexão com o banco quando a aplicação roda fora do Docker |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | Servidor SMTP e remetente do e-mail do orçamento |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | Servidor SMTP e remetente dos e-mails |
 | `JWT_SECRET` | Segredo do JWT, com no mínimo 32 caracteres |
 | `WEBHOOK_TOKEN` | Token que o sistema externo envia para aprovar ou recusar o orçamento |
 | `ADMIN_NOME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Administrador criado na subida da aplicação |
@@ -205,6 +205,8 @@ curl http://localhost:3000/docs-json -o docs/openapi.json
 3. Envia o orçamento, que precisa ter ao menos um item. O cliente recebe o e-mail com o número da ordem, visível no Mailpit, e a ordem passa para `AGUARDANDO_APROVACAO`.
 4. O cliente consulta a ordem pela rota pública e aprova ou rejeita o orçamento. A resposta também pode ser registrada pela equipe ou enviada por um sistema externo. A aprovação baixa o estoque e leva a ordem para `EXECUCAO`. A rejeição devolve a ordem para `DIAGNOSTICO`, onde os itens podem ser ajustados e o orçamento enviado de novo.
 5. A equipe finaliza a ordem e entrega o veículo.
+
+O cliente recebe um e-mail sempre que a ordem entra em `DIAGNOSTICO`, `EXECUCAO`, `FINALIZADA` ou `ENTREGUE`. Se esse envio falhar, a mudança de status continua valendo e a falha fica no log da API.
 
 ## Testes
 

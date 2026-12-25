@@ -11,6 +11,7 @@ import { ItemServico } from '../../domain/item-servico'
 import { OrdemServico } from '../../domain/ordem-servico'
 import { StatusOrdemServico } from '../../domain/status-ordem-servico'
 import { AprovarOrcamento } from '../aprovar-orcamento.use-case'
+import type { NotificarStatusCliente } from '../notificar-status-cliente'
 
 const clienteId = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'
 const veiculoId = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
@@ -33,6 +34,7 @@ describe('AprovarOrcamento', () => {
   let repository: InMemoryOrdemServicoRepository
   let materialRepository: InMemoryMaterialRepository
   let transactionManager: InMemoryTransactionManager
+  let notificarStatusCliente: NotificarStatusCliente
   let aprovarOrcamento: AprovarOrcamento
   let oleo: Material
   let filtro: Material
@@ -41,7 +43,13 @@ describe('AprovarOrcamento', () => {
     repository = new InMemoryOrdemServicoRepository()
     materialRepository = new InMemoryMaterialRepository()
     transactionManager = new InMemoryTransactionManager()
-    aprovarOrcamento = new AprovarOrcamento(repository, materialRepository, transactionManager)
+    notificarStatusCliente = { execute: vi.fn() } as unknown as NotificarStatusCliente
+    aprovarOrcamento = new AprovarOrcamento(
+      repository,
+      materialRepository,
+      transactionManager,
+      notificarStatusCliente,
+    )
 
     oleo = Material.create('Óleo 5W30', Dinheiro.fromReais(35), 10)
     filtro = Material.create('Filtro de óleo', Dinheiro.fromReais(20), 5)
@@ -49,7 +57,7 @@ describe('AprovarOrcamento', () => {
     await materialRepository.save(filtro)
   })
 
-  it('aprova, baixa o estoque e salva a ordem em uma transação', async () => {
+  it('aprova, baixa o estoque e salva a ordem em uma transação e avisa o cliente', async () => {
     const ordem = ordemComOrcamento(oleo, filtro)
     await repository.save(ordem)
     const save = vi.spyOn(repository, 'save')
@@ -62,9 +70,10 @@ describe('AprovarOrcamento', () => {
     expect(filtro.estoque).toBe(3)
     expect(save).toHaveBeenCalledWith(ordem)
     expect(runInTransaction).toHaveBeenCalledOnce()
+    expect(notificarStatusCliente.execute).toHaveBeenCalledWith(ordem)
   })
 
-  it('rejeita aprovar sem estoque suficiente e não salva a ordem', async () => {
+  it('rejeita aprovar sem estoque suficiente, não salva a ordem e não avisa o cliente', async () => {
     const ordem = ordemComOrcamento(oleo, filtro)
     await repository.save(ordem)
     oleo.removeEstoque(8)
@@ -75,6 +84,7 @@ describe('AprovarOrcamento', () => {
     )
 
     expect(save).not.toHaveBeenCalled()
+    expect(notificarStatusCliente.execute).not.toHaveBeenCalled()
   })
 
   it('rejeita aprovar com material que não existe mais', async () => {

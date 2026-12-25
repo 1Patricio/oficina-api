@@ -3,6 +3,7 @@ import { NotFoundError } from '../../../shared/domain/not-found-error'
 import { TransactionManager } from '../../../shared/domain/transaction-manager'
 import { MaterialRepository } from '../../estoque/domain/repositories/material.repository'
 import { OrdemServicoRepository } from '../domain/repositories/ordem-servico.repository'
+import { NotificarStatusCliente } from './notificar-status-cliente'
 
 type Request = {
   ordemServicoId: string
@@ -14,10 +15,11 @@ export class AprovarOrcamento {
     private readonly ordemServicoRepository: OrdemServicoRepository,
     private readonly materialRepository: MaterialRepository,
     private readonly transactionManager: TransactionManager,
+    private readonly notificarStatusCliente: NotificarStatusCliente,
   ) {}
 
   async execute({ ordemServicoId }: Request): Promise<void> {
-    await this.transactionManager.runInTransaction(async () => {
+    const ordemAprovada = await this.transactionManager.runInTransaction(async () => {
       const ordem = await this.ordemServicoRepository.findById(ordemServicoId)
       if (!ordem) throw new NotFoundError('Ordem de serviço não encontrada.')
 
@@ -37,6 +39,9 @@ export class AprovarOrcamento {
       }
 
       await this.ordemServicoRepository.save(ordem)
+      return ordem
     })
+
+    await this.notificarStatusCliente.execute(ordemAprovada)
   }
 }

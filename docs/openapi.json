@@ -31,28 +31,19 @@
       "get": {
         "operationId": "ClienteController_list",
         "parameters": [
-          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
           {
             "name": "page",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
           },
           {
             "name": "rpp",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          }
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } }
         ],
         "responses": { "200": { "description": "" } },
         "security": [{ "bearer": [] }],
@@ -121,28 +112,19 @@
       "get": {
         "operationId": "MaterialController_list",
         "parameters": [
-          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
           {
             "name": "page",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
           },
           {
             "name": "rpp",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          }
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } }
         ],
         "responses": { "200": { "description": "" } },
         "security": [{ "bearer": [] }],
@@ -228,28 +210,19 @@
       "get": {
         "operationId": "VeiculoController_list",
         "parameters": [
-          { "name": "busca", "required": false, "in": "query", "schema": { "type": "string" } },
           {
             "name": "page",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
           },
           {
             "name": "rpp",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          }
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          { "name": "busca", "required": false, "in": "query", "schema": { "type": "string" } }
         ],
         "responses": { "200": { "description": "" } },
         "security": [{ "bearer": [] }],
@@ -318,28 +291,19 @@
       "get": {
         "operationId": "ServicoController_list",
         "parameters": [
-          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } },
           {
             "name": "page",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
           },
           {
             "name": "rpp",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          }
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          { "name": "nome", "required": false, "in": "query", "schema": { "type": "string" } }
         ],
         "responses": { "200": { "description": "" } },
         "security": [{ "bearer": [] }],
@@ -416,6 +380,18 @@
         "operationId": "OrdemServicoController_list",
         "parameters": [
           {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "rpp",
+            "required": false,
+            "in": "query",
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -429,27 +405,6 @@
                 "FINALIZADA",
                 "ENTREGUE"
               ]
-            }
-          },
-          {
-            "name": "page",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          },
-          {
-            "name": "rpp",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
             }
           }
         ],
@@ -626,29 +581,20 @@
       "get": {
         "operationId": "OrdemServicoPublicController_list",
         "parameters": [
-          { "name": "documento", "required": true, "in": "query", "schema": { "type": "string" } },
-          { "name": "placa", "required": true, "in": "query", "schema": { "type": "string" } },
           {
             "name": "page",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
           },
           {
             "name": "rpp",
-            "required": true,
+            "required": false,
             "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "allOf": [{ "$ref": "#/components/schemas/Object" }]
-            }
-          }
+            "schema": { "minimum": 1, "maximum": 100, "default": 20, "type": "number" }
+          },
+          { "name": "documento", "required": true, "in": "query", "schema": { "type": "string" } },
+          { "name": "placa", "required": true, "in": "query", "schema": { "type": "string" } }
         ],
         "responses": { "200": { "description": "" } },
         "tags": ["Ordens de serviço (público)"]
@@ -758,7 +704,6 @@
         },
         "required": ["documento", "nome", "email"]
       },
-      "Object": { "type": "object", "properties": {} },
       "UpdateClienteDTO": {
         "type": "object",
         "properties": {

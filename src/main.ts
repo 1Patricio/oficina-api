@@ -21,6 +21,10 @@ async function bootstrap() {
     )
     .setVersion('0.1.0')
     .addBearerAuth()
+    .addBearerAuth(
+      { type: 'http', bearerFormat: 'Token fixo', description: 'Valor do WEBHOOK_TOKEN' },
+      'webhook',
+    )
     .build()
   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, documentConfig))
 

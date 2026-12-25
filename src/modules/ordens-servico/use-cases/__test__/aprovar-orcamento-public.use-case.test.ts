@@ -15,6 +15,7 @@ import { StatusOrdemServico } from '../../domain/status-ordem-servico'
 import { AprovarOrcamento } from '../aprovar-orcamento.use-case'
 import { AprovarOrcamentoPublic } from '../aprovar-orcamento-public.use-case'
 import { EnsureOrdemServicoCliente } from '../ensure-ordem-servico-cliente'
+import type { NotificarStatusCliente } from '../notificar-status-cliente'
 
 const servicoId = '6f1d3c2a-8b4e-4f7a-9c1d-2e3f4a5b6c7d'
 
@@ -52,6 +53,7 @@ describe('AprovarOrcamentoPublic', () => {
         ordemServicoRepository,
         new InMemoryMaterialRepository(),
         new InMemoryTransactionManager(),
+        { execute: vi.fn() } as unknown as NotificarStatusCliente,
       ),
     )
   })

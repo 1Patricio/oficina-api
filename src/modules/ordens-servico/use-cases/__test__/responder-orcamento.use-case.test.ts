@@ -7,6 +7,7 @@ import { OrdemServico } from '../../domain/ordem-servico'
 import { StatusOrcamento } from '../../domain/status-orcamento'
 import { StatusOrdemServico } from '../../domain/status-ordem-servico'
 import { AprovarOrcamento } from '../aprovar-orcamento.use-case'
+import type { NotificarStatusCliente } from '../notificar-status-cliente'
 import { RejeitarOrcamento } from '../rejeitar-orcamento.use-case'
 import { ResponderOrcamento } from '../responder-orcamento.use-case'
 
@@ -28,6 +29,7 @@ describe('ResponderOrcamento', () => {
 
   beforeEach(async () => {
     const repository = new InMemoryOrdemServicoRepository()
+    const notificarStatusCliente = { execute: vi.fn() } as unknown as NotificarStatusCliente
     ordem = ordemAguardandoAprovacao()
     await repository.save(ordem)
 
@@ -36,8 +38,9 @@ describe('ResponderOrcamento', () => {
         repository,
         new InMemoryMaterialRepository(),
         new InMemoryTransactionManager(),
+        notificarStatusCliente,
       ),
-      new RejeitarOrcamento(repository),
+      new RejeitarOrcamento(repository, notificarStatusCliente),
     )
   })
 

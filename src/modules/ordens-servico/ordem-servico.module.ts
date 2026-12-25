@@ -5,6 +5,7 @@ import { ClienteModule } from '../clientes/cliente.module'
 import { EstoqueModule } from '../estoque/estoque.module'
 import { ServicoModule } from '../servicos/servico.module'
 import { VeiculoModule } from '../veiculos/veiculo.module'
+import { OrcamentoWebhookController } from './controllers/orcamento-webhook.controller'
 import { OrdemServicoController } from './controllers/ordem-servico.controller'
 import { OrdemServicoPublicController } from './controllers/ordem-servico-public.controller'
 import { NotificadorOrcamento } from './domain/notificadores/notificador-orcamento'
@@ -29,10 +30,11 @@ import { NotificarOrcamentoCliente } from './use-cases/notificar-orcamento-clien
 import { ReenviarOrcamento } from './use-cases/reenviar-orcamento.use-case'
 import { RejeitarOrcamento } from './use-cases/rejeitar-orcamento.use-case'
 import { RejeitarOrcamentoPublic } from './use-cases/rejeitar-orcamento-public.use-case'
+import { ResponderOrcamento } from './use-cases/responder-orcamento.use-case'
 
 @Module({
   imports: [ClienteModule, VeiculoModule, ServicoModule, EstoqueModule],
-  controllers: [OrdemServicoController, OrdemServicoPublicController],
+  controllers: [OrdemServicoController, OrdemServicoPublicController, OrcamentoWebhookController],
   providers: [
     { provide: OrdemServicoRepository, useClass: PrismaOrdemServicoRepository },
     {
@@ -63,6 +65,7 @@ import { RejeitarOrcamentoPublic } from './use-cases/rejeitar-orcamento-public.u
     EnsureOrdemServicoCliente,
     AprovarOrcamentoPublic,
     RejeitarOrcamentoPublic,
+    ResponderOrcamento,
     FinalizarOrdemServico,
     EntregarOrdemServico,
   ],

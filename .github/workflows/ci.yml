@@ -38,8 +38,9 @@ jobs:
       - run: npx prisma contract emit
       - run: npm run test:coverage
         env:
-          # valor só para os testes, que sobem o AppModule sem o .env
+          # valores só para os testes, que sobem o AppModule sem o .env
           JWT_SECRET: segredo-usado-somente-nos-testes-do-ci
+          WEBHOOK_TOKEN: token-usado-somente-nos-testes-do-ci
       - uses: actions/upload-artifact@v7
         with:
           name: cobertura

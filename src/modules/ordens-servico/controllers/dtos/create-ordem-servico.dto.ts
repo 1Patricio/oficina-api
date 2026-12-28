@@ -1,5 +1,10 @@
+import { OmitType } from '@nestjs/swagger'
 import { Type } from 'class-transformer'
-import { IsArray, IsInt, IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator'
+import { IsArray, IsInt, IsObject, IsOptional, IsUUID, ValidateNested } from 'class-validator'
+import { CreateClienteDTO } from '../../../clientes/controllers/dtos/create-cliente.dto'
+import { CreateVeiculoDTO } from '../../../veiculos/controllers/dtos/create-veiculo.dto'
+
+export class VeiculoOrdemServicoDTO extends OmitType(CreateVeiculoDTO, ['clienteId']) {}
 
 export class MaterialOrdemServicoDTO {
   @IsUUID()
@@ -10,11 +15,15 @@ export class MaterialOrdemServicoDTO {
 }
 
 export class CreateOrdemServicoDTO {
-  @IsString()
-  documento: string
+  @IsObject()
+  @ValidateNested()
+  @Type(() => CreateClienteDTO)
+  cliente: CreateClienteDTO
 
-  @IsUUID()
-  veiculoId: string
+  @IsObject()
+  @ValidateNested()
+  @Type(() => VeiculoOrdemServicoDTO)
+  veiculo: VeiculoOrdemServicoDTO
 
   @IsOptional()
   @IsArray()

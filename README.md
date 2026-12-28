@@ -200,7 +200,7 @@ curl http://localhost:3000/docs-json -o docs/openapi.json
 
 ## Fluxo da ordem de serviço
 
-1. Com o cliente e o veículo já cadastrados, a equipe abre a ordem (`POST /ordens-servico`) com o documento do cliente, o veículo e, se quiser, serviços e materiais.
+1. A equipe abre a ordem (`POST /ordens-servico`) com os dados do cliente (documento, nome e e-mail), os do veículo (placa, ano, marca e modelo) e, se quiser, serviços e materiais. Se o documento ou a placa já tiverem cadastro, a ordem usa o cadastro existente, sem alterar os dados. Se não tiverem, o cliente e o veículo são cadastrados junto com a ordem. Um veículo de outro cliente é recusado.
 2. Inicia o diagnóstico e inclui os itens necessários (serviços e materiais). Os itens só podem ser alterados até o envio do orçamento.
 3. Envia o orçamento, que precisa ter ao menos um item. O cliente recebe o e-mail com o número da ordem, visível no Mailpit, e a ordem passa para `AGUARDANDO_APROVACAO`.
 4. O cliente consulta a ordem pela rota pública e aprova ou rejeita o orçamento. A resposta também pode ser registrada pela equipe ou enviada por um sistema externo. A aprovação baixa o estoque e leva a ordem para `EXECUCAO`. A rejeição devolve a ordem para `DIAGNOSTICO`, onde os itens podem ser ajustados e o orçamento enviado de novo.

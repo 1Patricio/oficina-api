@@ -28,7 +28,18 @@ describe('PrismaTransactionManager', () => {
     })
   })
 
-  it('converte conflito de escrita em ConflictError', async () => {
+  it('repete a transação quando há conflito de escrita', async () => {
+    const transaction = vi
+      .fn()
+      .mockRejectedValueOnce({ sqlState: '40001' })
+      .mockResolvedValueOnce('concluída')
+    const manager = createManager(transaction)
+
+    await expect(manager.runInTransaction(() => Promise.resolve())).resolves.toBe('concluída')
+    expect(transaction).toHaveBeenCalledTimes(2)
+  })
+
+  it('converte conflito de escrita persistente em ConflictError', async () => {
     const conflito = { sqlState: '40001' }
     const manager = createManager(() => Promise.reject(conflito))
 

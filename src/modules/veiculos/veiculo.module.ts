@@ -20,6 +20,6 @@ import { UpdateVeiculo } from './use-cases/update-veiculo.use-case'
     UpdateVeiculo,
     DeleteVeiculo,
   ],
-  exports: [VeiculoRepository],
+  exports: [VeiculoRepository, CreateVeiculo],
 })
 export class VeiculoModule {}

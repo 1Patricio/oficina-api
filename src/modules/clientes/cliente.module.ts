@@ -18,6 +18,6 @@ import { UpdateCliente } from './use-cases/update-cliente.use-case'
     UpdateCliente,
     DeleteCliente,
   ],
-  exports: [ClienteRepository],
+  exports: [ClienteRepository, CreateCliente],
 })
 export class ClienteModule {}

@@ -56,8 +56,8 @@ describe('POST /ordens-servico', () => {
   let filtro: Material
 
   const fakeOrdem = () => ({
-    documento: '529.982.247-25',
-    veiculoId: gol.id,
+    cliente: { documento: '529.982.247-25', nome: 'Maria Silva', email: 'maria@email.com' },
+    veiculo: { placa: 'ABC1234', ano: 2010, marca: 'Volkswagen', modelo: 'Gol' },
     servicoIds: [troca.id],
     materiais: [{ materialId: filtro.id, quantidade: 2 }],
   })
@@ -99,6 +99,8 @@ describe('POST /ordens-servico', () => {
       .useValue(servicoRepository)
       .overrideProvider(MaterialRepository)
       .useValue(materialRepository)
+      .overrideProvider(TransactionManager)
+      .useValue(new InMemoryTransactionManager())
       .compile()
 
     app = moduleRef.createNestApplication()
@@ -121,22 +123,31 @@ describe('POST /ordens-servico', () => {
     expect(ordem?.materiais.map((item) => item.quantidade)).toEqual([2])
   })
 
-  it('responde 400 quando o veículo não é um id válido', async () => {
+  it('responde 400 quando os dados do cliente não são enviados', async () => {
     const response = await request(app.getHttpServer())
       .post('/ordens-servico')
-      .send({ ...fakeOrdem(), veiculoId: 'ABC1234' })
+      .send({ ...fakeOrdem(), cliente: undefined })
 
     expect(response.status).toBe(400)
     expect(repository.ordens).toHaveLength(0)
   })
 
-  it('responde 404 quando o cliente não existe', async () => {
+  it('responde 400 quando falta um dado do veículo', async () => {
     const response = await request(app.getHttpServer())
       .post('/ordens-servico')
-      .send({ ...fakeOrdem(), documento: '111.444.777-35' })
+      .send({ ...fakeOrdem(), veiculo: { placa: 'ABC1234' } })
+
+    expect(response.status).toBe(400)
+    expect(repository.ordens).toHaveLength(0)
+  })
+
+  it('responde 404 quando o serviço não existe', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/ordens-servico')
+      .send({ ...fakeOrdem(), servicoIds: [servicoId] })
 
     expect(response.status).toBe(404)
-    expect(response.body.message).toBe('Cliente não encontrado.')
+    expect(response.body.message).toBe('Serviço não encontrado.')
     expect(repository.ordens).toHaveLength(0)
   })
 })

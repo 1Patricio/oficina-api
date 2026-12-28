@@ -792,6 +792,16 @@
         },
         "required": ["nome", "descricao", "preco"]
       },
+      "VeiculoOrdemServicoDTO": {
+        "type": "object",
+        "properties": {
+          "placa": { "type": "string" },
+          "ano": { "type": "number" },
+          "marca": { "type": "string" },
+          "modelo": { "type": "string" }
+        },
+        "required": ["placa", "ano", "marca", "modelo"]
+      },
       "MaterialOrdemServicoDTO": {
         "type": "object",
         "properties": {
@@ -803,15 +813,15 @@
       "CreateOrdemServicoDTO": {
         "type": "object",
         "properties": {
-          "documento": { "type": "string" },
-          "veiculoId": { "type": "string", "format": "uuid" },
+          "cliente": { "$ref": "#/components/schemas/CreateClienteDTO" },
+          "veiculo": { "$ref": "#/components/schemas/VeiculoOrdemServicoDTO" },
           "servicoIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
           "materiais": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/MaterialOrdemServicoDTO" }
           }
         },
-        "required": ["documento", "veiculoId"]
+        "required": ["cliente", "veiculo"]
       },
       "CreateOrdemServicoResponseDTO": {
         "type": "object",

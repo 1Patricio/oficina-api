@@ -8,6 +8,7 @@ coverage
 .env.*
 docs
 infra
+k8s
 *.md
 src/generated
 **/__test__

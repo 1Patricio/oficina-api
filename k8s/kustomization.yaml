@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: oficina
+
+resources:
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+
+# o .env fica fora do git; o modelo é o .env.example
+secretGenerator:
+  - name: oficina-api
+    envs:
+      - .env

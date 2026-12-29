@@ -1,4 +1,5 @@
 import bcryptjs from 'bcryptjs'
+import { InMemoryTransactionManager } from '../../../../shared/__test__/double/in-memory-transaction-manager'
 import { InMemoryUsuarioRepository } from '../../__test__/double/in-memory-usuario.repository'
 import { Usuario } from '../../domain/usuario'
 import { BcryptSenhaHasher } from '../../infra/bcrypt-senha-hasher'
@@ -12,18 +13,23 @@ const fakeAdmin = {
 
 describe('CreateAdmin', () => {
   let repository: InMemoryUsuarioRepository
+  let transactionManager: InMemoryTransactionManager
   let createAdmin: CreateAdmin
 
   beforeEach(() => {
     repository = new InMemoryUsuarioRepository()
-    createAdmin = new CreateAdmin(repository, new BcryptSenhaHasher())
+    transactionManager = new InMemoryTransactionManager()
+    createAdmin = new CreateAdmin(repository, new BcryptSenhaHasher(), transactionManager)
   })
 
-  it('salva o administrador com o e-mail normalizado e a senha em hash', async () => {
+  it('salva o administrador em uma transação, com o e-mail normalizado e a senha em hash', async () => {
+    const runInTransaction = vi.spyOn(transactionManager, 'runInTransaction')
+
     await createAdmin.execute(fakeAdmin)
 
     const salvo = await repository.findByEmail('admin@oficina.local')
     expect(await bcryptjs.compare('admin12345', salvo?.senha ?? '')).toBe(true)
+    expect(runInTransaction).toHaveBeenCalledOnce()
   })
 
   it('mantém o usuário existente sem alterar a senha', async () => {

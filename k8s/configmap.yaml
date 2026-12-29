@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oficina-api
+data:
+  PORT: "3000"
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  SMTP_FROM: oficina@oficina.local
+  ADMIN_NOME: Administrador
+  ADMIN_EMAIL: admin@oficina.local

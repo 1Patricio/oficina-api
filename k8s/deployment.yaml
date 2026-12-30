@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: oficina-api
 spec:
-  replicas: 2
+  # sem replicas: quem define a quantidade é o HPA
   selector:
     matchLabels:
       app: oficina-api

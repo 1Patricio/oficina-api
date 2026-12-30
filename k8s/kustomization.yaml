@@ -7,6 +7,7 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - service.yaml
+  - mailpit.yaml
 
 # o .env fica fora do git; o modelo é o .env.example
 secretGenerator:
